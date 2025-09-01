@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Box</title>
+     <link rel="stylesheet" href="joke time.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨Secret Box✨</h1>
+            <p class="subtitle">Which lovely surprise will you uncover today?</p>
+            <div class="floral-border"></div>
+        </div>
+        
+        <div class="boxes-container">
+            <div class="mystery-box floating" data-box="1">
+                <div class="box-icon">?</div>
+                <div class="box-title">Choose wisely</div>
+                <p class="box-description">baka dito</p>
+            </div>
+            
+            <div class="mystery-box floating" data-box="2">
+                <div class="box-icon">?</div>
+                <div class="box-title">Choose wisely</div>
+                <p class="box-description">o kaya nandito?</p>
+            </div>
+            
+            <div class="mystery-box floating" data-box="3">
+                <div class="box-icon">?</div>
+                <div class="box-title">Choose wisely</div>
+                <p class="box-description">o dito?</p>
+            </div>
+        </div>
+        
+        <div class="prize-container" id="prizeContainer">
+            <div class="prize-icon" id="prizeIcon">🎁</div>
+            <div class="prize-title" id="prizeTitle"></div>
+            <div class="prize-description" id="prizeDescription"></div>
+            <button class="reset-btn" onclick="resetGame()">Choose Another Box</button>
+        </div>
+    </div>
+
+      <script>
+    const prizes = {
+        1: [
+            { icon: '?', title: 'NGEKK', description: 'wawa naman baby q.' },
+            { icon: '?', title: 'SAYANG WALA PA RIN', description: 'hayss anu na' },
+            { icon: '?', title: 'NGEKK', description: 'Wala dito kawawa ka naman.' }
+        ],
+        3: [
+            { icon: '?', title: 'WALA PA RIN', description: 'ngekk ngekk' },
+            { icon: '?', title: 'WALA NA', description: 'madedelete na yun, hayss.' },
+            { icon: '?', title: 'WALA PA RIN', description: 'tagal naman.' }
+        ]
+    };
+
+    let currentBox = null;
+
+    document.querySelectorAll('.mystery-box').forEach(box => {
+        box.addEventListener('click', function () {
+            if (!currentBox) {
+                const boxNumber = this.getAttribute('data-box');
+                currentBox = boxNumber;
+
+                if (boxNumber === "2") {
+                    window.location.href = "password.html";
+                } else {
+                    openBox(boxNumber);
+                }
+            }
+        });
+    });
+
+    function openBox(boxNumber) {
+        const boxPrizes = prizes[boxNumber];
+        const randomPrize = boxPrizes[Math.floor(Math.random() * boxPrizes.length)];
+
+        document.querySelectorAll('.mystery-box').forEach(box => {
+            box.style.opacity = '0.5';
+            box.style.pointerEvents = 'none';
+        });
+
+        document.getElementById('prizeIcon').textContent = randomPrize.icon;
+        document.getElementById('prizeTitle').textContent = randomPrize.title;
+        document.getElementById('prizeDescription').textContent = randomPrize.description;
+        document.getElementById('prizeContainer').style.display = 'block';
+
+        createConfetti();
+    }
+
+    function resetGame() {
+        document.querySelectorAll('.mystery-box').forEach(box => {
+            box.style.opacity = '1';
+            box.style.pointerEvents = 'auto';
+        });
+
+        document.getElementById('prizeContainer').style.display = 'none';
+        currentBox = null;
+    }
+
+    function createConfetti() {
+        const confettiItems = ['🌸', '💕', '✨', '🎀', '💎', '🌟'];
+        for (let i = 0; i < 30; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = confettiItems[Math.floor(Math.random() * confettiItems.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 3000);
+            }, i * 100);
+        }
+    }
+</script>
+</body>
+</html>

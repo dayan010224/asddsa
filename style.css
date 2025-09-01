@@ -1,0 +1,229 @@
+:root {
+  --pink: #ffdfeb;
+  --rose: #ffcce0;
+  --blush: #ffb5d5;
+  --pearl: #faf0f5;
+  --text: #5d3a4a;
+}
+
+body {
+  font-family: 'EB Garamond', serif;
+  background-color: var(--pearl);
+  color: var(--text);
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Prata', serif;
+  font-weight: 400;
+}
+
+/* Lace overlay */
+.lace-overlay {
+  background-image: url('data:image/svg+xml;utf8,<svg width="100" height="101" viewBox="0 0 100 101" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 0C70 0 70 20 70 50C70 80 90 100 90 100H10C10 100 30 80 30 50C30 20 30 0 50 0Z" fill="white" fill-opacity="0.7"/></svg>');
+  background-size: 200px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--pink) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Bow */
+.bow {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background-color: var(--blush);
+  border-radius: 50%;
+}
+
+.bow::before, .bow::after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 40px;
+  background-color: var(--blush);
+  border-radius: 50px 50px 0 0;
+}
+
+.bow::before {
+  left: -90px;
+  top: -10px;
+}
+
+.bow::after {
+  right: -90px;
+  top: -10px;
+}
+
+.ribbon {
+  height: 100px;
+  width: 2px;
+  background-color: var(--blush);
+  position: absolute;
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Love note */
+.love-note {
+  background-color: white;
+  padding: 30px;
+  border-radius: 0 20px 20px 20px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+  position: relative;
+  margin: 40px 0;
+  max-width: 500px;
+}
+
+.love-note::before {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background-color: white;
+  top: -15px;
+  left: 0;
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+/* Polaroid */
+.polaroid {
+  background: white;
+  padding: 15px 15px 60px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transform: rotate(-2deg);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.polaroid:hover {
+  transform: rotate(1deg) scale(1.05);
+}
+
+.polaroid::after {
+  content: 'Mon amour';
+  position: absolute;
+  bottom: 15px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Prata', serif;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* Frill divider */
+.frill {
+  height: 30px;
+  background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5" fill="%23ffb5d5"/></svg>');
+  background-size: 20px;
+}
+
+/* Music box */
+.music-box {
+  background: linear-gradient(135deg, var(--pink) 0%, var(--rose) 100%);
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+  padding: 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.music-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(135deg, var(--blush) 0%, transparent 100%);
+  opacity: 0.4;
+}
+
+/* Floating hearts animation */
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0.7; }
+  50% { transform: translateY(-50px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-100px) scale(1); opacity: 0; }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
+
+/* Custom cursor */
+.cursor-custom {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23ffb5d5' viewBox='0 0 16 16'><path d='M8 0a8 8 0 1 1 0 16A8 8 0 0 1 8 0zM7 11.5a.5.5 0 0 0 .5.5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0-.5.5zM6 6h1v1H6V6zm.5-3a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 1 0v-3a.5.5 0 0 0-.5-.5z'/></svg>") 8 8, auto;
+}
+#floating-hearts {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.heart {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: pink;
+  transform: rotate(45deg);
+  animation: floatUp 8s linear infinite;
+  opacity: 0.8;
+  border-radius: 50% 50% 0 0;
+}
+
+.heart::before,
+.heart::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: pink;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -10px;
+  left: 0;
+}
+
+.heart::after {
+  left: -10px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -20px;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+  }
+  100% {
+    bottom: 100%;
+    opacity: 0;
+    transform: rotate(45deg) scale(0.8);
+  }
+} 
